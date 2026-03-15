@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy 19th Birthday!!</title>
+
+<style>
+body{
+  font-family: Arial, "Apple Color Emoji", "Segoe UI Emoji", "NotoColorEmoji", "Android Emoji", sans-serif;
+  text-align:center;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  overflow:hidden;
+  margin:0;
+}
+
+.container{
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  width:350px;
+  box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+  position:relative;
+  z-index:1001;
+}
+
+input{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  width:80%;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  background:#ff6b81;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+  background:#ff4757;
+}
+
+.hidden{
+  display:none;
+}
+
+#message{
+  margin-top:20px;
+  text-align:left;
+  max-height:300px;
+  overflow:auto;
+  padding:15px;
+  line-height:1.5;
+  text-indent:20px;
+  background: rgba(255,255,255,0.1);
+  border-radius:10px;
+}
+
+img{
+  width:200px;
+  border-radius:10px;
+  margin:10px;
+  display:inline-block;
+}
+
+.cake{
+  font-size:80px;
+  animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+  100%{transform:translateY(0)}
+}
+
+#emojiRain{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1000;
+}
+
+.emoji{
+  position:absolute;
+  font-size:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="loginBox">
+  <h2>🔐 Birthday Puzzle</h2>
+  <p>Clue: Our friendship started in what month?</p>
+
+  <input type="password" id="password" placeholder="Type answer">
+  <br><br>
+
+  <button onclick="checkPassword()">Unlock Surprise</button>
+
+  <p id="wrong"></p>
+</div>
+
+<div id="surprise" class="hidden">
+
+  <h1>🎉 HAPPY BIRTHDAY, MAYBELLINE!! 🎉</h1>
+  <div class="cake">🎂</div>
+
+  <h2 id="nameGreeting"></h2>
+
+  <p id="message">
+
+Happy happy happy 19th my babycakess!! grabe, I miss you so muchhh. Kahit sofer layo mo naaa, ang layo niyo na ni Jaydy 😭🙏 at hindi tayo nagkikita palagi—ramdam ko pa rin kung gaano ka ka-importante sa for being a friend. Iba pa rin kasi yung may taong nakakausap mo, nakakasama mo sa chikahan, at napapatawa ka kahit malayo. Sana nga someday makita ulit kita in person at makapag-bond ulit tayo nang matagal, yung walang time limit at puro kwentuhan lang tulad ng dati. 😔
+
+I'm always praying for you—na lagi kang maging safe sa lahat ng ginagawa mo. Pati na rin kay Tita, sana lagi kayong ingatan at bigyan ng good health. Kahit malayo ako, gusto kong malaman mo na you're always included in my prayers, isa ka sa mga taong malayo sa'kin pero palagi kong inaalala. 🥹🥹🥹
+
+Today, I wish na ma-achieve mo lahat ng goals mo sa life. Sana maging successful ka sa mga pangarap mo, magkaroon ka ng healthy and peaceful life, at bigyan ka pa ni Lord ng maraming strength para malampasan lahat ng challenges na darating. Deserve mo lahat ng magagandang bagay sa mundo because you're such a genuine and kind person. Thank you for being a great friend kahit malayo na tayo sa isa't isa. Kahit minsan busy tayo sa sariling buhay, nandyan pa rin yung friendship natin. Sana tumagal pa lalo friendship natin at marami pa tayong memories na mabuo kahit magkalayo.
+
+Enjoy your special day today! I hope your birthday is filled with happiness, and love. Always remember na may kaibigan ka dito na proud sayo at laging sumusuporta sayo.
+
+Happy Birthday again! I miss you so much, and hopefully magkita tayo ulit soon. 🥳🎉🫶
+
+  </p>
+
+  <div id="slideshow">
+
+    <img src="pic1.jpg">
+    <img src="pic2.jpg">
+    <img src="pic3.jpg">
+    <img src="pic4.jpg">
+    <img src="pic5.jpg">
+    <img src="pic6.jpg">
+    <img src="pic7.jpg">
+    <img src="pic8.jpg">
+    <img src="pic9.jpg">
+    <img src="pic10.jpg">
+
+  </div>
+
+</div>
+
+<div id="emojiRain"></div>
+
+<audio id="music" loop>
+  <source src="birthday.m4a" type="audio/mp4">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+function checkPassword(){
+
+  let pass = document.getElementById("password").value;
+
+  if(pass.toLowerCase()=="august"){
+
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("surprise").style.display="block";
+
+    let name = prompt("Enter your name birthday girl!");
+
+    document.getElementById("nameGreeting").innerHTML =
+    "Happy Birthday "+name+"! 🥳🎉🫶";
+
+    let music = document.getElementById("music");
+
+    music.volume = 0.7;
+
+    music.play().catch(function(e){
+      console.log("Autoplay blocked", e);
+    });
+
+    startConfetti();
+
+    startEmojiRain();
+
+    typeMessage(startSlideshow);
+
+  }
+
+  else{
+
+    document.getElementById("wrong").innerHTML =
+    "Wrong answer! Try again 😆";
+
+  }
+
+}
+
+
+
+function startConfetti(){
+
+  let duration = 5000;
+
+  let end = Date.now() + duration;
+
+  let interval = setInterval(function(){
+
+    confetti({
+      particleCount:150,
+      spread:100,
+      origin:{y:0.6}
+    });
+
+    if(Date.now() > end) clearInterval(interval);
+
+  },300);
+
+}
+
+
+
+function startEmojiRain(){
+
+  let emojis = ["🎉","🎈","💖","⭐","🎁"];
+
+  setInterval(function(){
+
+    let emoji = document.createElement("div");
+
+    emoji.classList.add("emoji");
+
+    emoji.style.left = Math.random()*100 + "vw";
+
+    emoji.style.fontSize = (20+Math.random()*20)+"px";
+
+    emoji.style.top = "-50px";
+
+    emoji.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+
+    document.getElementById("emojiRain").appendChild(emoji);
+
+    let fall = setInterval(function(){
+
+      emoji.style.top = (parseInt(emoji.style.top)+5)+"px";
+
+      if(parseInt(emoji.style.top) > window.innerHeight){
+
+        clearInterval(fall);
+
+        emoji.remove();
+
+      }
+
+    },20);
+
+  },200);
+
+}
+
+
+
+function typeMessage(callback){
+
+  let messageEl = document.getElementById("message");
+
+  let text = messageEl.innerHTML;
+
+  messageEl.innerHTML="";
+
+  let i=0;
+
+  function typing(){
+
+    if(i<text.length){
+
+      messageEl.innerHTML += text.charAt(i);
+
+      i++;
+
+      setTimeout(typing,20);
+
+    }
+
+    else{
+
+      if(callback) callback();
+
+    }
+
+  }
+
+  typing();
+
+}
+
+
+
+function startSlideshow(){
+
+  let images = document.querySelectorAll("#slideshow img");
+
+  let index = 0;
+
+  images.forEach((img,i)=> img.style.display = i===0 ? "inline-block" : "none");
+
+  setInterval(function(){
+
+    images.forEach((img,i)=> img.style.display = i===index ? "inline-block" : "none");
+
+    index++;
+
+    if(index>=images.length) index=0;
+
+  },2500);
+
+}
+
+</script>
+
+</body>
+</html>
